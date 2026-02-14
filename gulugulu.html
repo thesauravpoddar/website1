@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts animation */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .subtitle {
+            color: #ffe4e1;
+            font-size: 1.2em;
+            margin-bottom: 50px;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.5s ease-out;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .question-img {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #764ba2;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.5);
+        }
+
+        .btn-no {
+            background: #ddd;
+            color: #999;
+            position: relative;
+        }
+
+        .success-page {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px 20px;
+        }
+
+        .success-content {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .success-content h1 {
+            color: #f5576c;
+            margin-bottom: 30px;
+        }
+
+        .success-content p {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .poem-content {
+            text-align: left;
+            padding: 20px;
+            font-style: italic;
+            color: #555;
+            line-height: 2;
+        }
+
+        .memories-page {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .memories-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .memory-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .memory-date {
+            color: #f5576c;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #764ba2;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Main page -->
+    <div class="container" id="mainPage">
+        <h1>💕 Happy Valentine's Day, My Love 💕</h1>
+        <p class="subtitle">I made something special just for you...</p>
+
+        <div class="cards-container">
+            <!-- Card 1: Valentine Question -->
+            <div class="card" onclick="openValentineModal()">
+                <div class="card-icon">💖</div>
+                <h2>Will You Be My Valentine?</h2>
+                <p>Click to see my question for you...</p>
+            </div>
+
+            <!-- Card 2: Love Poem -->
+            <div class="card" onclick="openPoemModal()">
+                <div class="card-icon">📜</div>
+                <h2>A Poem For You</h2>
+                <p>Some words from my heart...</p>
+            </div>
+
+            <!-- Card 3: Our Memories -->
+            <div class="card" onclick="openMemories()">
+                <div class="card-icon">💫</div>
+                <h2>Our Precious Memories</h2>
+                <p>All the moments that made us...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Valentine Question Modal -->
+    <div class="modal" id="valentineModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeValentineModal()">&times;</span>
+            <h1 style="color: #f5576c;">💝 Will You Be My Valentine? 💝</h1>
+            <svg class="question-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="90" fill="url(#gradient)" />
+                <text x="100" y="120" font-size="80" text-anchor="middle" fill="white">💕</text>
+            </svg>
+            <p style="font-size: 1.2em; color: #555; margin: 20px 0;">You mean the world to me...</p>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="showSuccess()">Yes! 💕</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Poem Modal -->
+    <div class="modal" id="poemModal">
+        <div class="modal-content">
+            <span class="close" onclick="closePoemModal()">&times;</span>
+            <h1 style="color: #764ba2;">💌 For My Special Someone 💌</h1>
+            <div class="poem-content">
+                <p>In your eyes, I found my home,<br>
+                In your smile, I'm never alone,<br>
+                With every heartbeat, I choose you,<br>
+                My love for you forever true.<br><br>
+
+                Through every moment, joy and tears,<br>
+                You calm my doubts, you ease my fears,<br>
+                Your laughter is my favorite song,<br>
+                With you is where I belong.<br><br>
+
+                Hand in hand, we'll face each day,<br>
+                Together always, come what may,<br>
+                You're my dream that came alive,<br>
+                My reason to love, my will to thrive.<br><br>
+
+                Forever yours, I'll always be,<br>
+                You're my everything, my destiny.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Page -->
+    <div class="success-page" id="successPage">
+        <div class="success-content">
+            <h1>🎉 I Knew It! 🎉</h1>
+            <p style="font-size: 2em; margin: 30px 0;">❤️</p>
+            <p><strong>I know you're mine, Gulu Gulu!</strong></p>
+            <p>Just don't leave... 💕</p>
+            <p style="margin-top: 30px; font-size: 1em; color: #999;">You make every day brighter, every moment special. I'm so grateful to have you in my life.</p>
+            <button class="back-btn" onclick="backToMain()">Back to Cards</button>
+        </div>
+    </div>
+
+    <!-- Memories Page -->
+    <div class="memories-page" id="memoriesPage">
+        <div class="container">
+            <h1 style="color: white;">✨ Our Beautiful Journey Together ✨</h1>
+            <p class="subtitle">Every moment with you is a treasure...</p>
+
+            <div class="memories-grid">
+                <div class="memory-card">
+                    <div class="memory-date">📅 September 23rd</div>
+                    <h3>The Favorite Day of My Life</h3>
+                    <p>This day holds a special place in my heart. It's a memory I'll cherish forever. ❤️</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-date">📅 May 27/29</div>
+                    <h3>The Best Thing Ever Happened</h3>
+                    <p>I met you... and my whole world changed. That was the moment everything became beautiful. You walked into my life and made everything perfect. 💫</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-date">📅 October 17th</div>
+                    <h3>Our First Little Makeout</h3>
+                    <p>That shy moment when we got closer... my heart was racing so fast. It felt like magic. ✨</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-date">💋 The Prize</div>
+                    <h3>First Time I Asked for a Kiss</h3>
+                    <p>I remember gathering all my courage and saying in a low voice "I want a prize... I want a kiss." The sweetness of that moment still makes me smile. 😊</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-date">👀 My Favorite View</div>
+                    <h3>My Favorite Things</h3>
+                    <p>My favorite things are always my favorite... but kab dekhne milenege dekhne hai bayyy bina bra ke 😏💕</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-date">💔 A Difficult Moment</div>
+                    <h3>When You Wanted to Leave</h3>
+                    <p>The first time you told me you wanted to leave... I don't even remember the date because I don't want to. And then you did it again. You're so cruel sometimes... but I can't imagine life without you. 😢</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-date">💕 First Kiss</div>
+                    <h3>The First Time I Kissed You</h3>
+                    <p>The best feeling in the world. My heart exploded with happiness. That moment is etched in my soul forever. 😘</p>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-date">✨ The First Time</div>
+                    <h3>First Time I Saw You</h3>
+                    <p>The bestest feeling - I can't even describe it. I still remember the way you were walking, coming towards me, and then you gave me your bag to hold. That image is burned into my memory. From that moment, I knew you were special. 🌟</p>
+                </div>
+            </div>
+
+            <button class="back-btn" onclick="backToMain()">Back to Main Page</button>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        createHearts();
+
+        // Valentine Modal
+        function openValentineModal() {
+            document.getElementById('valentineModal').style.display = 'flex';
+        }
+
+        function closeValentineModal() {
+            document.getElementById('valentineModal').style.display = 'none';
+        }
+
+        // Make "No" button impossible to click
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const maxX = window.innerWidth - btn.offsetWidth - 100;
+            const maxY = window.innerHeight - btn.offsetHeight - 100;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function showSuccess() {
+            document.getElementById('valentineModal').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('successPage').style.display = 'block';
+        }
+
+        // Poem Modal
+        function openPoemModal() {
+            document.getElementById('poemModal').style.display = 'flex';
+        }
+
+        function closePoemModal() {
+            document.getElementById('poemModal').style.display = 'none';
+        }
+
+        // Memories Page
+        function openMemories() {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('memoriesPage').style.display = 'block';
+        }
+
+        function backToMain() {
+            document.getElementById('mainPage').style.display = 'block';
+            document.getElementById('successPage').style.display = 'none';
+            document.getElementById('memoriesPage').style.display = 'none';
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
